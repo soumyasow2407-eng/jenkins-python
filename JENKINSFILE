@@ -1,0 +1,33 @@
+ipipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                // Pull code from GitHub via SSH
+                git branch: 'main', url: 'git@github.com:soumyasow2407-eng/jenkins-python.git', credentialsId: 'github-ssh-key'
+            }
+        }
+
+        stage('Install Python') {
+            steps {
+                // Install Python if not present
+                sh 'sudo apt-get update'
+                sh 'sudo apt-get install -y python3'
+            }
+        }
+
+        stage('Run Python Script') {
+            steps {
+                sh 'python3 hello_sagar.py'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Pipeline execution finished.'
+        }
+    }
+}
+
